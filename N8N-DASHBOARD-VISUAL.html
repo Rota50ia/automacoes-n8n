@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAESTRO — Central de Automações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   ATOMS — Design Tokens
+   Base: 4px grid, Inter typeface, semantic color system
+   ============================================================ */
+:root {
+  /* Spacing scale (4px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+
+  /* Type scale */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 38px;
+  --text-4xl: 52px;
+
+  /* Line heights */
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-2xl: 28px;
+  --r-full: 9999px;
+
+  /* Surfaces */
+  --surf-0: #07070f;
+  --surf-1: #0c0c17;
+  --surf-2: #111120;
+  --surf-3: #171728;
+  --surf-4: #1e1e32;
+
+  /* Borders */
+  --border-subtle: rgba(255,255,255,0.05);
+  --border-default: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+
+  /* Brand palette */
+  --purple-900: #3b0764;
+  --purple-700: #6d28d9;
+  --purple-500: #8b5cf6;
+  --purple-400: #a78bfa;
+  --purple-200: #ddd6fe;
+
+  --cyan-700: #0e7490;
+  --cyan-500: #06b6d4;
+  --cyan-400: #22d3ee;
+  --cyan-200: #a5f3fc;
+
+  --green-700: #047857;
+  --green-500: #10b981;
+  --green-400: #34d399;
+  --green-200: #a7f3d0;
+
+  --amber-700: #b45309;
+  --amber-500: #f59e0b;
+  --amber-400: #fbbf24;
+  --amber-200: #fde68a;
+
+  --red-700: #b91c1c;
+  --red-500: #ef4444;
+  --red-400: #f87171;
+  --red-200: #fecaca;
+
+  /* Text */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #475569;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-glow-purple: 0 0 24px rgba(139,92,246,0.2);
+  --shadow-glow-cyan: 0 0 24px rgba(6,182,212,0.15);
+  --shadow-glow-green: 0 0 24px rgba(16,185,129,0.15);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* ============================================================
+   ATOMS — Reset & Base
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--surf-0);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: var(--text-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   ATOMS — Typography
+   ============================================================ */
+.t-overline {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.t-label { font-size: var(--text-xs); font-weight: 500; color: var(--text-secondary); }
+.t-caption { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--lh-snug); }
+.t-body { font-size: var(--text-base); line-height: var(--lh-normal); }
+.t-title { font-size: var(--text-lg); font-weight: 700; line-height: var(--lh-tight); }
+.t-heading { font-size: var(--text-xl); font-weight: 800; line-height: var(--lh-tight); }
+.t-display { font-size: var(--text-3xl); font-weight: 900; line-height: var(--lh-tight); letter-spacing: -1px; }
+.t-hero { font-size: var(--text-4xl); font-weight: 900; line-height: var(--lh-tight); letter-spacing: -2px; }
+strong { font-weight: 600; color: var(--text-primary); }
+
+/* ============================================================
+   ATOMS — Color Modifiers
+   ============================================================ */
+.c-purple { color: var(--purple-400); }
+.c-cyan   { color: var(--cyan-400); }
+.c-green  { color: var(--green-400); }
+.c-amber  { color: var(--amber-400); }
+.c-red    { color: var(--red-400); }
+.c-muted  { color: var(--text-secondary); }
+
+/* ============================================================
+   ATOMS — Badge
+   ============================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid transparent;
+  line-height: 1;
+}
+.badge--purple { background: rgba(139,92,246,0.12); color: var(--purple-400); border-color: rgba(139,92,246,0.2); }
+.badge--cyan   { background: rgba(6,182,212,0.12);  color: var(--cyan-400);   border-color: rgba(6,182,212,0.2); }
+.badge--green  { background: rgba(16,185,129,0.12); color: var(--green-400);  border-color: rgba(16,185,129,0.2); }
+.badge--amber  { background: rgba(245,158,11,0.12); color: var(--amber-400);  border-color: rgba(245,158,11,0.2); }
+.badge--red    { background: rgba(239,68,68,0.12);  color: var(--red-400);    border-color: rgba(239,68,68,0.2); }
+
+/* ============================================================
+   ATOMS — Dot indicator
+   ============================================================ */
+.dot {
+  width: 6px; height: 6px;
+  border-radius: var(--r-full);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.dot--purple { background: var(--purple-500); }
+.dot--cyan   { background: var(--cyan-500); }
+.dot--green  { background: var(--green-500); }
+.dot--amber  { background: var(--amber-500); }
+
+/* ============================================================
+   ATOMS — Icon container
+   ============================================================ */
+.icon-box {
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--r-md);
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.icon-box--sm { width: 36px; height: 36px; font-size: 16px; }
+.icon-box--md { width: 48px; height: 48px; }
+.icon-box--lg { width: 60px; height: 60px; font-size: 26px; border-radius: var(--r-lg); }
+.icon-box--purple { background: rgba(139,92,246,0.12); }
+.icon-box--cyan   { background: rgba(6,182,212,0.12); }
+.icon-box--green  { background: rgba(16,185,129,0.12); }
+.icon-box--amber  { background: rgba(245,158,11,0.12); }
+
+/* ============================================================
+   ATOMS — Divider
+   ============================================================ */
+.divider {
+  height: 1px;
+  background: var(--border-default);
+  flex: 1;
+}
+
+/* ============================================================
+   ATOMS — Status indicator
+   ============================================================ */
+.status-live {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--text-xs); font-weight: 500; color: var(--green-400);
+}
+.status-live::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: var(--r-full);
+  background: var(--green-500);
+  box-shadow: 0 0 0 2px rgba(16,185,129,0.25);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* ============================================================
+   MOLECULES — Section Header
+   ============================================================ */
+.section-header {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+}
+.section-header .divider { margin-left: var(--sp-2); }
+
+/* ============================================================
+   MOLECULES — Stat cell
+   ============================================================ */
+.stat-cell {
+  background: var(--surf-1);
+  padding: var(--sp-6) var(--sp-8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--duration-base) var(--ease-out);
+}
+.stat-cell::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px;
+  background: var(--purple-500);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+.stat-cell:hover { background: var(--surf-2); }
+.stat-cell:hover::after { width: 60%; }
+.stat-value {
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  margin-bottom: var(--sp-2);
+}
+.stat-desc {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* ============================================================
+   MOLECULES — Journey Step
+   ============================================================ */
+.step {
+  flex: 1;
+  min-width: 130px;
+  text-align: center;
+  padding: 0 var(--sp-3);
+  position: relative;
+}
+.step__icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto var(--sp-3);
+  position: relative;
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+.step:hover .step__icon { transform: translateY(-3px); }
+.step__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  margin-bottom: var(--sp-1);
+  color: var(--text-primary);
+}
+.step__desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--sp-2);
+}
+.step__connector {
+  position: absolute;
+  top: 32px; right: -1px;
+  width: calc(100% - 84px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), var(--border-subtle));
+  transform: translateX(42px);
+  pointer-events: none;
+}
+.step:last-child .step__connector { display: none; }
+
+/* ============================================================
+   MOLECULES — Module List Item
+   ============================================================ */
+.module-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--lh-normal);
+  transition: opacity var(--duration-fast);
+}
+.module-item:last-child { border-bottom: none; padding-bottom: 0; }
+.module-item:first-child { padding-top: 0; }
+
+/* ============================================================
+   MOLECULES — Pipeline Node
+   ============================================================ */
+.pipeline-node-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 80px;
+  text-align: center;
+}
+.pipeline-node {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  margin-bottom: var(--sp-2);
+  background: var(--surf-2);
+  position: relative;
+  z-index: 1;
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base);
+}
+.pipeline-node-wrap:hover .pipeline-node { transform: scale(1.12); }
+.pipeline-connector {
+  flex: 1;
+  height: 2px;
+  margin-top: 20px;
+  min-width: 20px;
+  background: linear-gradient(90deg, var(--border-strong), var(--border-subtle));
+}
+.pipeline-label { font-size: var(--text-xs); font-weight: 600; margin-bottom: 2px; }
+.pipeline-time  { font-size: var(--text-2xs); color: var(--text-tertiary); }
+
+/* ============================================================
+   MOLECULES — Impact Card
+   ============================================================ */
+.impact-card {
+  background: var(--surf-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  padding: var(--sp-8) var(--sp-6);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--duration-base),
+              transform var(--duration-base) var(--ease-out);
+}
+.impact-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.impact-card__glow {
+  position: absolute;
+  top: -40px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.15;
+  transition: opacity var(--duration-base);
+}
+.impact-card:hover .impact-card__glow { opacity: 0.25; }
+.impact-number {
+  font-size: var(--text-4xl);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -3px;
+  margin-bottom: var(--sp-3);
+}
+.impact-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--lh-snug);
+  margin-bottom: var(--sp-2);
+}
+.impact-sub {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+/* ============================================================
+   ORGANISMS — Page Header
+   ============================================================ */
+.page-header {
+  background: var(--surf-1);
+  border-bottom: 1px solid var(--border-default);
+  padding: var(--sp-16) var(--sp-16);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Mesh gradient orbs */
+.page-header__orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+}
+.page-header__orb--1 {
+  width: 500px; height: 500px;
+  top: -200px; left: -100px;
+  background: radial-gradient(circle, rgba(109,40,217,0.25) 0%, transparent 60%);
+}
+.page-header__orb--2 {
+  width: 400px; height: 400px;
+  top: -150px; right: 10%;
+  background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 60%);
+}
+.page-header__orb--3 {
+  width: 300px; height: 300px;
+  bottom: -100px; right: 30%;
+  background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 60%);
+}
+.page-header__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+.page-header__eyebrow {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--purple-400);
+  background: rgba(139,92,246,0.08);
+  border: 1px solid rgba(139,92,246,0.18);
+  border-radius: var(--r-full);
+  padding: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-5);
+}
+.page-header__title {
+  font-size: clamp(32px, 4vw, var(--text-4xl));
+  font-weight: 900;
+  line-height: var(--lh-tight);
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--purple-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--sp-4);
+}
+.page-header__subtitle {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  line-height: var(--lh-relaxed);
+  font-weight: 400;
+}
+
+/* ============================================================
+   ORGANISMS — Stats Bar
+   ============================================================ */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--border-default);
+}
+.stats-bar .stat-cell:not(:last-child) {
+  border-right: 1px solid var(--border-default);
+}
+
+/* ============================================================
+   ORGANISMS — Journey Card
+   ============================================================ */
+.journey-card {
+  background: var(--surf-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  padding: var(--sp-10);
+  margin-bottom: var(--sp-12);
+  position: relative;
+  overflow: hidden;
+}
+.journey-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    var(--purple-500),
+    var(--cyan-500),
+    var(--green-500),
+    var(--amber-500)
+  );
+}
+.journey-card__steps {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: var(--sp-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ============================================================
+   ORGANISMS — Module Card
+   ============================================================ */
+.module-card {
+  background: var(--surf-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  padding: var(--sp-8);
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+.module-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.module-card__accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+.module-card--purple .module-card__accent { background: linear-gradient(180deg, var(--purple-500), var(--purple-700)); }
+.module-card--purple:hover { box-shadow: -4px 0 20px rgba(139,92,246,0.1); }
+.module-card--cyan   .module-card__accent { background: linear-gradient(180deg, var(--cyan-500), var(--cyan-700)); }
+.module-card--cyan:hover   { box-shadow: -4px 0 20px rgba(6,182,212,0.1); }
+.module-card--green  .module-card__accent { background: linear-gradient(180deg, var(--green-500), var(--green-700)); }
+.module-card--green:hover  { box-shadow: -4px 0 20px rgba(16,185,129,0.1); }
+.module-card--amber  .module-card__accent { background: linear-gradient(180deg, var(--amber-500), var(--amber-700)); }
+.module-card--amber:hover  { box-shadow: -4px 0 20px rgba(245,158,11,0.1); }
+.module-card__header {
+  display: flex; align-items: center; gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  padding-left: var(--sp-4);
+}
+.module-card__items { list-style: none; padding-left: var(--sp-4); }
+
+/* ============================================================
+   ORGANISMS — Timeline Card
+   ============================================================ */
+.timeline-card {
+  background: var(--surf-2);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-xl);
+  padding: var(--sp-10);
+  margin-bottom: var(--sp-12);
+  position: relative;
+  overflow: hidden;
+}
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan-500), var(--amber-500), var(--red-500));
+}
+.timeline-row {
+  display: flex;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: var(--sp-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ============================================================
+   ORGANISMS — Footer
+   ============================================================ */
+.page-footer {
+  border-top: 1px solid var(--border-default);
+  padding: var(--sp-6) var(--sp-16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surf-1);
+}
+
+/* ============================================================
+   TEMPLATES — Layout
+   ============================================================ */
+.layout { padding: var(--sp-12) var(--sp-16); max-width: 1400px; margin: 0 auto; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); margin-bottom: var(--sp-12); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: var(--sp-12); }
+
+/* ============================================================
+   PAGE — Entrance animations
+   ============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp var(--duration-slow) var(--ease-out) forwards;
+}
+.fade-up--d1 { animation-delay: 100ms; }
+.fade-up--d2 { animation-delay: 200ms; }
+.fade-up--d3 { animation-delay: 300ms; }
+.fade-up--d4 { animation-delay: 400ms; }
+.fade-up--d5 { animation-delay: 500ms; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   GRADIENT TEXT UTILITIES
+   ============================================================ */
+.grad-purple {
+  background: linear-gradient(135deg, var(--purple-400), var(--purple-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-cyan {
+  background: linear-gradient(135deg, var(--cyan-400), var(--cyan-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-green {
+  background: linear-gradient(135deg, var(--green-400), var(--green-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.grad-amber {
+  background: linear-gradient(135deg, var(--amber-400), var(--amber-500));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ORGANISM: Page Header
+     ============================================================ -->
+<header class="page-header">
+  <div class="page-header__orb page-header__orb--1"></div>
+  <div class="page-header__orb page-header__orb--2"></div>
+  <div class="page-header__orb page-header__orb--3"></div>
+  <div class="page-header__inner">
+    <div class="page-header__eyebrow fade-up">
+      <span>⚡</span> Sistema Operacional — MAESTRO
+    </div>
+    <h1 class="page-header__title fade-up fade-up--d1">Central de<br>Automações</h1>
+    <p class="page-header__subtitle fade-up fade-up--d2">
+      Toda a operação da empresa rodando automaticamente —<br>
+      do primeiro contato do lead até o sucesso do cliente.
+    </p>
+  </div>
+</header>
+
+<!-- ============================================================
+     ORGANISM: Stats Bar
+     ============================================================ -->
+<div class="stats-bar fade-up fade-up--d3">
+  <div class="stat-cell">
+    <div class="stat-value grad-purple" data-count="37">37</div>
+    <div class="stat-desc">Automações Ativas</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value grad-cyan" data-count="13">13</div>
+    <div class="stat-desc">Alertas de CS</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value grad-green" data-count="7">7</div>
+    <div class="stat-desc">Msgs por lead</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value" style="background:linear-gradient(135deg,var(--amber-400),var(--amber-500));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">24/7</div>
+    <div class="stat-desc">Operação contínua</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value" style="background:linear-gradient(135deg,var(--red-400),var(--red-500));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0</div>
+    <div class="stat-desc">Clientes esquecidos</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LAYOUT: Main content
+     ============================================================ -->
+<main class="layout">
+
+  <!-- === JORNADA DO CLIENTE === -->
+  <div class="section-header fade-up fade-up--d1">
+    <span class="t-overline">Jornada do cliente</span>
+    <div class="divider"></div>
+    <span class="badge badge--green">100% automatizada</span>
+  </div>
+
+  <div class="journey-card fade-up fade-up--d2">
+    <div style="margin-bottom: var(--sp-8);">
+      <h2 class="t-heading" style="margin-bottom: var(--sp-2);">Do primeiro clique ao cliente ativo</h2>
+      <p class="t-caption">Cada etapa tem uma automação responsável. Nenhuma depende de memória humana.</p>
+    </div>
+    <div class="journey-card__steps">
+
+      <div class="step">
+        <div class="step__connector"></div>
+        <div class="step__icon" style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3);">🎯</div>
+        <div class="step__label">Lead Entra</div>
+        <div class="step__desc">Preenche formulário na página de captura</div>
+        <span class="badge badge--purple">automático</span>
+      </div>
+
+      <div class="step">
+        <div class="step__connector"></div>
+        <div class="step__icon" style="background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.3);">💬</div>
+        <div class="step__label">Nutrição WhatsApp</div>
+        <div class="step__desc">7 msgs personalizadas em 7 dias</div>
+        <span class="badge badge--cyan">automático</span>
+      </div>
+
+      <div class="step">
+        <div class="step__connector"></div>
+        <div class="step__icon" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);">🛒</div>
+        <div class="step__label">Compra</div>
+        <div class="step__desc">Eduzz confirma pagamento instantaneamente</div>
+        <span class="badge badge--amber">tempo real</span>
+      </div>
+
+      <div class="step">
+        <div class="step__connector"></div>
+        <div class="step__icon" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);">📋</div>
+        <div class="step__label">Registro & Handoff</div>
+        <div class="step__desc">Cliente entra no CRM, CS é notificado</div>
+        <span class="badge badge--green">automático</span>
+      </div>
+
+      <div class="step">
+        <div class="step__connector"></div>
+        <div class="step__icon" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);">🎓</div>
+        <div class="step__label">Onboarding</div>
+        <div class="step__desc">Diagnóstico + Scripts com SLA monitorado</div>
+        <span class="badge badge--red">monitorado</span>
+      </div>
+
+      <div class="step">
+        <div class="step__icon" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);">⭐</div>
+        <div class="step__label">Cliente Ativo</div>
+        <div class="step__desc">Check-in D7, primeira vitória, renovação</div>
+        <span class="badge badge--green">ativo</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- === NÚMEROS DE IMPACTO === -->
+  <div class="section-header fade-up">
+    <span class="t-overline">O que isso representa na prática</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-4 fade-up fade-up--d1">
+    <div class="impact-card">
+      <div class="impact-card__glow" style="background:radial-gradient(circle,var(--purple-500),transparent)"></div>
+      <div class="impact-number grad-purple">7</div>
+      <div class="impact-label">mensagens enviadas automaticamente para cada lead que se cadastra</div>
+      <div class="impact-sub">sem você digitar nada</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card__glow" style="background:radial-gradient(circle,var(--cyan-500),transparent)"></div>
+      <div class="impact-number grad-cyan">13</div>
+      <div class="impact-label">pontos de checagem automáticos no onboarding de cada cliente</div>
+      <div class="impact-sub">nenhum prazo passa em branco</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card__glow" style="background:radial-gradient(circle,var(--green-500),transparent)"></div>
+      <div class="impact-number grad-green">&lt;2s</div>
+      <div class="impact-label">tempo para o sistema reagir a uma nova compra</div>
+      <div class="impact-sub">alerta, registro e confirmação simultâneos</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-card__glow" style="background:radial-gradient(circle,var(--amber-500),transparent)"></div>
+      <div class="impact-number grad-amber">∞</div>
+      <div class="impact-label">clientes monitorados ao mesmo tempo, sem custo adicional</div>
+      <div class="impact-sub">escala sem contratar</div>
+    </div>
+  </div>
+
+  <!-- === MÓDULOS === -->
+  <div class="section-header fade-up">
+    <span class="t-overline">Módulos do sistema</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- MAESTRO PRODUTO -->
+    <div class="module-card module-card--purple fade-up fade-up--d1">
+      <div class="module-card__accent"></div>
+      <div class="module-card__header">
+        <div class="icon-box icon-box--md icon-box--purple">🎼</div>
+        <div>
+          <div class="t-title">MAESTRO — Produto</div>
+          <div class="t-label" style="margin-top:2px">Captação e ativação de novos clientes</div>
+        </div>
+      </div>
+      <ul class="module-card__items">
+        <li class="module-item">
+          <div class="dot dot--purple"></div>
+          <div class="t-body"><strong>Captura de leads:</strong> recebe o contato, já envia a 1ª mensagem em segundos <span class="badge badge--purple" style="margin-left:4px">automático</span></div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--purple"></div>
+          <div class="t-body"><strong>Sequência de nutrição:</strong> 7 mensagens WhatsApp ao longo de 7 dias, personalizadas por perfil</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--purple"></div>
+          <div class="t-body"><strong>Stop inteligente:</strong> quando o lead compra, as mensagens de captação param automaticamente</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--purple"></div>
+          <div class="t-body"><strong>Pós-compra:</strong> ao confirmar no Eduzz, o sistema registra, alerta você e confirma para o comprador <span class="badge badge--green" style="margin-left:4px">em tempo real</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- CS PIPELINE -->
+    <div class="module-card module-card--cyan fade-up fade-up--d2">
+      <div class="module-card__accent"></div>
+      <div class="module-card__header">
+        <div class="icon-box icon-box--md icon-box--cyan">🛡️</div>
+        <div>
+          <div class="t-title">Pipeline de CS — 13 Alertas</div>
+          <div class="t-label" style="margin-top:2px">Nenhum cliente fica sem atenção</div>
+        </div>
+      </div>
+      <ul class="module-card__items">
+        <li class="module-item">
+          <div class="dot dot--cyan"></div>
+          <div class="t-body"><strong>C1 — Boas-vindas (4h):</strong> alerta se o welcome não foi enviado em 4h</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--cyan"></div>
+          <div class="t-body"><strong>C2 / C3 / C4 — SLAs de entrega:</strong> diagnóstico, scripts e check-in no prazo</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--cyan"></div>
+          <div class="t-body"><strong>C9 / C10 — Formulário:</strong> cobra o preenchimento antes do prazo <span class="badge badge--amber" style="margin-left:4px">diário</span></div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--cyan"></div>
+          <div class="t-body"><strong>C11 — Resgate D+14:</strong> alerta crítico para clientes em risco <span class="badge badge--red" style="margin-left:4px">crítico</span></div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--cyan"></div>
+          <div class="t-body"><strong>C12 / C13 — Deadlines finais:</strong> D+30 e D+37 — últimas chances antes da garantia <span class="badge badge--red" style="margin-left:4px">crítico</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- VENDAS -->
+    <div class="module-card module-card--green fade-up fade-up--d3">
+      <div class="module-card__accent"></div>
+      <div class="module-card__header">
+        <div class="icon-box icon-box--md icon-box--green">💰</div>
+        <div>
+          <div class="t-title">Vendas — 5 Alertas</div>
+          <div class="t-label" style="margin-top:2px">Você é avisado na hora certa para fechar</div>
+        </div>
+      </div>
+      <ul class="module-card__items">
+        <li class="module-item">
+          <div class="dot dot--green"></div>
+          <div class="t-body"><strong>V1 — Novo lead:</strong> alerta imediato no WhatsApp com dados completos para follow-up</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--green"></div>
+          <div class="t-body"><strong>V2 — Follow-up automático:</strong> lembra de contatos que não responderam</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--green"></div>
+          <div class="t-body"><strong>V3 — Relatório 18h:</strong> resumo diário de vendas todo dia às 18h <span class="badge badge--amber" style="margin-left:4px">diário</span></div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--green"></div>
+          <div class="t-body"><strong>V4 — Lead quente:</strong> alerta urgente quando um lead atinge score 80+ <span class="badge badge--red" style="margin-left:4px">urgente</span></div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--green"></div>
+          <div class="t-body"><strong>V5 — Celebração:</strong> notificação ao time quando uma venda é fechada</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- INFRAESTRUTURA -->
+    <div class="module-card module-card--amber fade-up fade-up--d4">
+      <div class="module-card__accent"></div>
+      <div class="module-card__header">
+        <div class="icon-box icon-box--md icon-box--amber">⚙️</div>
+        <div>
+          <div class="t-title">Infraestrutura & IA</div>
+          <div class="t-label" style="margin-top:2px">O motor por trás de tudo</div>
+        </div>
+      </div>
+      <ul class="module-card__items">
+        <li class="module-item">
+          <div class="dot dot--amber"></div>
+          <div class="t-body"><strong>HUB WhatsApp:</strong> central de envio — todas as mensagens passam por um único ponto configurado</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--amber"></div>
+          <div class="t-body"><strong>MOTOR Onboarding:</strong> gera diagnóstico e scripts personalizados por perfil usando IA</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--amber"></div>
+          <div class="t-body"><strong>JARVIS:</strong> base de conhecimento da empresa — alimenta todos os clones IA</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--amber"></div>
+          <div class="t-body"><strong>Clones IA:</strong> Pedro Sobral (tráfego), Elton Euler (música), 12 consultores do MAESTRO</div>
+        </li>
+        <li class="module-item">
+          <div class="dot dot--amber"></div>
+          <div class="t-body"><strong>Calculadora MRR:</strong> calcula receita recorrente em tempo real <span class="badge badge--purple" style="margin-left:4px">automático</span></div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- === TIMELINE CS === -->
+  <div class="section-header fade-up">
+    <span class="t-overline">Timeline de CS</span>
+    <div class="divider"></div>
+    <span class="t-label">O que acontece após cada compra</span>
+  </div>
+
+  <div class="timeline-card fade-up fade-up--d1">
+    <h2 class="t-heading" style="margin-bottom:var(--sp-2)">Protocolo de Onboarding MAESTRO</h2>
+    <p class="t-caption" style="margin-bottom:var(--sp-8)">13 checkpoints automáticos garantem que cada cliente seja tratado com excelência</p>
+
+    <div class="timeline-row">
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--green-500);color:var(--green-400)">H2</div>
+        <div class="pipeline-label">Handoff</div>
+        <div class="pipeline-time">D+0</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--cyan-500);color:var(--cyan-400)">C1</div>
+        <div class="pipeline-label">Welcome</div>
+        <div class="pipeline-time">4h</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--cyan-500);color:var(--cyan-400)">C2</div>
+        <div class="pipeline-label">Diagnóstico</div>
+        <div class="pipeline-time">48h</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--cyan-500);color:var(--cyan-400)">C3</div>
+        <div class="pipeline-label">Scripts</div>
+        <div class="pipeline-time">54–108h</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--purple-500);color:var(--purple-400)">C4</div>
+        <div class="pipeline-label">Check-in</div>
+        <div class="pipeline-time">D+7</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--purple-500);color:var(--purple-400);font-size:9px">C9/10</div>
+        <div class="pipeline-label">Formulário</div>
+        <div class="pipeline-time">24–48h</div>
+      </div>
+      <div class="pipeline-connector"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--amber-500);color:var(--amber-400)">C11</div>
+        <div class="pipeline-label">⚠️ Resgate</div>
+        <div class="pipeline-time">D+14</div>
+      </div>
+      <div class="pipeline-connector" style="background:linear-gradient(90deg,var(--amber-700),var(--red-700))"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--red-500);color:var(--red-400)">C12</div>
+        <div class="pipeline-label">🚨 Deadline</div>
+        <div class="pipeline-time">D+30</div>
+      </div>
+      <div class="pipeline-connector" style="background:linear-gradient(90deg,var(--red-700),var(--red-900,#7f1d1d))"></div>
+
+      <div class="pipeline-node-wrap">
+        <div class="pipeline-node" style="border-color:var(--red-500);color:var(--red-400)">C13</div>
+        <div class="pipeline-label">🔴 Final</div>
+        <div class="pipeline-time">D+37</div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- ============================================================
+     ORGANISM: Footer
+     ============================================================ -->
+<footer class="page-footer">
+  <div class="status-live">Sistema operacional — todos os workflows ativos</div>
+  <div class="t-label">Auditado em 11/03/2026 · AIOS — MAESTRO</div>
+</footer>
+
+<script>
+  // Count-up animation for stats
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const duration = 1200;
+    const start = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target;
+    };
+    setTimeout(() => requestAnimationFrame(update), 600);
+  });
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
